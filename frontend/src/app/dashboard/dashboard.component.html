@@ -1,0 +1,230 @@
+<div class="dashboard-container">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+
+        <div class="stats-container">
+
+            <!-- TOTAL TRANSACTIONS -->
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <div class="icon">$</div>
+                </div>
+
+                <div class="stat-title">
+                    Total Transactions
+                </div>
+
+                <div class="stat-value">
+                    {{ totalTransactions }}
+                </div>
+
+            </div>
+
+            <!-- FRAUD RATE -->
+            <div class="stat-card fraud-card">
+
+                <div class="stat-top">
+                    <div class="icon warning-icon">
+                        ⚠
+                    </div>
+                </div>
+
+                <div class="stat-title">
+                    Fraud Rate
+                </div>
+
+                <div class="stat-value fraud-value">
+                    {{ fraudPercentage.toFixed(2) }}%
+                </div>
+
+            </div>
+
+            <!-- TOTAL FRAUD -->
+            <div class="stat-card fraud-total-card">
+
+                <div class="stat-top">
+                    <div class="icon fraud-icon">
+                        🚨
+                    </div>
+                </div>
+
+                <div class="stat-title">
+                    Total Fraud
+                </div>
+
+                <div class="stat-value fraud-total-value">
+                    {{ totalFraud }}
+                </div>
+
+            </div>
+
+            <!-- TOTAL NORMAL -->
+            <div class="stat-card normal-total-card">
+
+                <div class="stat-top">
+                    <div class="icon normal-icon">
+                        ✔
+                    </div>
+                </div>
+
+                <div class="stat-title">
+                    Total Normal
+                </div>
+
+                <div class="stat-value normal-total-value">
+                    {{ totalNormal }}
+                </div>
+
+            </div>
+
+
+
+
+
+
+
+
+
+        </div>
+
+
+
+
+    </div>
+    <!-- 🔥 GRAPHIQUES -->
+    <div class="row mb-4 mt-3">
+
+        <div class="col-md-12">
+
+            <div class="card p-3 text-white chart-card">
+
+                <!-- 🔥 HEADER CHART -->
+                <div class="chart-header">
+
+                    <div>
+
+                        <h5>Transaction Volume</h5>
+
+                        <p class="chart-subtitle">
+                            Fraud vs Normal Transactions
+                        </p>
+
+                    </div>
+
+                    <div class="chart-controls">
+
+                        <!-- FILTER -->
+                        <div class="chart-filter">
+
+                            <select
+                                    [(ngModel)]="selectedPeriod"
+                                    (change)="updateCharts()">
+
+                                <option value="1h">
+                                    Last Hour
+                                </option>
+
+                                <option value="24h">
+                                    Last 24 Hours
+                                </option>
+
+                                <option value="week">
+                                    Last Week
+                                </option>
+
+                                <option value="month">
+                                    Last Month
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- LIVE BUTTON -->
+                        <button class="live-btn"
+                                (click)="toggleLive()">
+
+                            {{ isLive ? '⏸ Pause Live' : '▶ Resume Live' }}
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- 🔥 CHART -->
+                <canvas baseChart
+                        [data]="lineChartData"
+                        [options]="lineChartOptions"
+                        [type]="'line'">
+                </canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- 🔥 TABLE -->
+    <div class="card-dark">
+
+        <div class="card-title">
+            <h4>Live Transaction Feed</h4>
+            <p>Real-time transaction monitoring</p>
+        </div>
+
+        <table class="table-dark">
+
+            <thead>
+            <tr>
+                <th>Account</th>
+                <th>AMOUNT</th>
+                <th>FRAUD SCORE</th>
+                <th>STATUS</th>
+                <th>TIME</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr *ngFor="let t of recentTransactions"
+                class="slide-in">
+                <td class="tx-id">TXN{{ t.accountIdentifier }}</td>
+
+                <td>{{ t.amount.toFixed(2) }}DH</td>
+
+                <!-- 🔥 SCORE (corrigé camelCase) -->
+                <td>
+
+        {{ (t.fraud_score ).toFixed(2) }}%
+
+                </td>
+
+                <!-- 🔥 STATUS -->
+                <td>
+                    <span class="status"
+                          [ngClass]="{
+                            'fraud': t.mlPrediction == 1,
+                            'normal': t.mlPrediction == 0
+                          }">
+
+                        <span class="dot"></span>
+                        {{ t.mlPrediction == 1 ? 'Fraud' : 'Normal' }}
+
+                    </span>
+                </td>
+
+                <!-- 🔥 TIME -->
+                <td>{{ t.createdAt | date:'HH:mm:ss' }}</td>
+
+            </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

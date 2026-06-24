@@ -1,0 +1,158 @@
+<div class="history-container">
+
+    <!-- 🔥 HEADER -->
+    <div class="page-header">
+
+        <div>
+            <h1>Detection History</h1>
+            <p>Complete timeline of detected fraud cases</p>
+        </div>
+
+
+
+    </div>
+
+    <!-- 🔥 STATS -->
+    <!-- 🔥 STATS -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <span>Total Cases</span>
+            <h2>{{ transactions.length }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Confirmed Fraud</span>
+            <h2>{{ confirmedFraud }}</h2>
+        </div>
+
+
+
+        <div class="stat-card">
+            <span>Under Review</span>
+            <h2>{{ underReview }}</h2>
+        </div>
+
+    </div>
+
+    <!-- 🔥 HISTORY LIST -->
+    <div class="history-card"
+         *ngFor="let t of transactions">
+
+        <div class="history-top">
+
+            <!-- LEFT -->
+            <div class="left">
+
+                <div class="icon-box">
+                    🛡
+                </div>
+
+                <div>
+
+                    <h2>
+                        {{ getFraudTitle(t) }}
+                    </h2>
+
+                    <p class="case-id">
+                        Case ID: TXN{{ t.accountIdentifier }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+
+
+        </div>
+
+        <!-- DETAILS -->
+        <div class="history-details">
+
+            <!-- STATUS -->
+            <span class="status"
+                  [ngClass]="{
+        'fraud': t.review_status === 'FRAUD',
+        'normal': t.review_status === 'FALSE_POSITIVE',
+        'review': t.review_status === 'UNDER_REVIEW'
+      }">
+
+    {{
+                    t.review_status === 'FRAUD'
+                        ? 'Fraud'
+                        : t.review_status === 'FALSE_POSITIVE'
+                            ? 'False Positive'
+                            : 'Under Review'
+                }}
+
+</span>
+
+            <!-- DATE -->
+            <span class="detail-item">
+                🕒 {{ t.createdAt | date:'dd/MM/yyyy HH:mm:ss' }}
+            </span>
+
+            <!-- AMOUNT -->
+            <span class="detail-item">
+                💰  {{ t.amount }}DH
+            </span>
+
+            <!-- SCORE -->
+            <span class="risk-score">
+
+    Risk Score:
+
+    <strong
+            [ngClass]="getRiskClass(t.fraud_score)">
+
+        {{ (t.fraud_score * 100).toFixed(2) }}%
+
+    </strong>
+
+   <span class="tooltip-icon">
+    ⓘ
+
+    <span
+            class="tooltip-content"
+            [ngClass]="getRiskClass(t.fraud_score)">
+
+        {{ getRiskLabel(t.fraud_score) }}
+
+    </span>
+
+</span>
+</span>
+
+        </div>
+
+    </div>
+    <!-- 🔥 PAGINATION -->
+
+
+    <div class="pagination">
+
+        <button class="page-btn"
+                (click)="prevPage()"
+                [disabled]="currentPage === 0">
+
+            ← Previous
+
+        </button>
+
+        <span class="page-number">
+
+        Page {{ currentPage + 1 }} / {{ totalPages }}
+
+    </span>
+
+        <button class="page-btn"
+                (click)="nextPage()"
+                [disabled]="currentPage >= totalPages - 1">
+
+            Next →
+
+        </button>
+
+    </div>
+</div>

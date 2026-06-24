@@ -1,0 +1,84 @@
+<div class="admin-container">
+
+    <div class="add-user-card">
+
+        <h2>Add Operator</h2>
+
+        <input
+                [(ngModel)]="email"
+                placeholder="email">
+
+
+        <button (click)="addOperator()">
+            Add Operator
+        </button>
+
+    </div>
+
+    <div class="users-table">
+
+        <h2>Operators</h2>
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr *ngFor="let user of users">
+
+                <td>{{ user.email }}</td>
+
+                <td>{{ user.role }}</td>
+
+                <td>
+
+          <span [class.active]="user.enabled"
+                [class.disabled]="!user.enabled">
+
+            {{ user.enabled ? 'Active' : 'Disabled' }}
+
+          </span>
+
+                </td>
+
+                <td class="actions">
+
+                    <button
+                            *ngIf="user.enabled"
+                            class="disable-btn"
+                            (click)="disable(user.id)">
+                        Disable
+                    </button>
+
+                    <button
+                            *ngIf="!user.enabled"
+                            class="enable-btn"
+                            (click)="enable(user.id)">
+                        Enable
+                    </button>
+
+                    <button
+                            class="delete-btn"
+                            (click)="delete(user.id)">
+                        Delete
+                    </button>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

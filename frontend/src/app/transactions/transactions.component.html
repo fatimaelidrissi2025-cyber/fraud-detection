@@ -1,0 +1,206 @@
+<div class="transactions-container">
+
+    <!-- 🔥 HEADER -->
+    <div class="header">
+        <h2>All transactions</h2>
+    </div>
+
+    <!-- 🔍 SEARCH + FILTER -->
+    <div class="controls">
+
+        <!-- 🔍 SEARCH -->
+        <div class="search-box">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text"
+                   placeholder="Search account..."
+                   [(ngModel)]="searchText"
+                   (input)="onSearch()">
+
+        </div>
+
+        <!-- 🔥 STATUS FILTER -->
+        <div class="filter-box">
+
+            <i class="fa-solid fa-filter"></i>
+
+            <select
+                    [(ngModel)]="mlfilter">
+
+                <option value="all">
+                    All AI Detection
+                </option>
+
+                <option value="fraud">
+                    Fraud
+                </option>
+
+                <option value="normal">
+                    Normal
+                </option>
+
+            </select>
+
+        </div>
+        <!-- 🔥 REVIEW STATUS FILTER -->
+        <div class="filter-box">
+
+            <i class="fa-solid fa-shield"></i>
+
+            <select
+                    [(ngModel)]="reviewFilter">
+
+                <option value="all">
+                    All Reviews
+                </option>
+
+                <option value="fraud">
+                    Confirmed Fraud
+                </option>
+
+                <option value="underreview">
+                    Under Review
+                </option>
+
+                <option value="normal">
+                    False Positive
+                </option>
+
+            </select>
+
+        </div>
+        <!-- 💰 AMOUNT FILTER -->
+        <div class="filter-box">
+
+            <i class="fa-solid fa-filter"></i>
+
+            <select>
+
+                <option>
+                    All Amounts
+                </option>
+
+                <option>
+                    > 1000$
+                </option>
+
+                <option>
+                    > 5000$
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <!-- 📊 TABLE -->
+    <div class="table-card">
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>Account</th>
+                <th>Amount</th>
+                <th>ML</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr *ngFor="let t of filteredTransactions(); trackBy: trackById">
+
+
+                <td>TXN{{ t.accountIdentifier }}</td>
+
+                <td>{{ t.amount }}DH</td>
+
+                <td>
+      <span class="badge"
+            [ngClass]="{
+              'ml-fraud': t.mlPrediction === 1,
+              'ml-normal': t.mlPrediction === 0
+            }">
+        {{ t.mlPrediction === 1 ? 'Fraud AI' : 'Safe AI' }}
+      </span>
+                </td>
+                <td>
+  <span class="badge"
+        [ngClass]="{
+          'status-normal': t.review_status === 'NORMAL' || t.mlPrediction === 0,
+          'status-fraud': t.review_status === 'FRAUD' || t.mlPrediction === 1 && t.review_status === 'FRAUD',
+          'status-review': t.review_status === 'UNDER_REVIEW'
+        }">
+
+    {{
+          t.mlPrediction === 0
+              ? 'Normal'
+              : (
+                  t.review_status === 'FRAUD'
+                      ? 'Fraud'
+                      : t.review_status === 'FALSE_POSITIVE'
+                          ? 'False Positive'
+                          : 'Under Review'
+              )
+      }}
+
+  </span>
+                </td>   <td>
+
+    <span *ngIf="t.mlPrediction === 0"
+          class="badge normal">
+        Normal
+    </span>
+
+                    <select *ngIf="t.mlPrediction === 1"
+                            class="action-select"
+                            [value]="t.review_status"
+                            (change)="onReviewStatusChange(t, $any($event.target).value)">
+
+                        <option value="UNDER_REVIEW">
+                            Under Review
+                        </option>
+
+                        <option value="FRAUD">
+                            Fraud
+                        </option>
+
+                        <option value="FALSE_POSITIVE">
+                            False Positive
+                        </option>
+
+                    </select>
+
+                </td>
+
+            </tr>
+            </tbody>
+
+        </table>
+        <div class="pagination">
+
+            <button class="page-btn"
+                    (click)="previousPage()">
+
+                ← Previous
+
+            </button>
+
+            <span class="page-number">
+        Page {{ page + 1 }}
+    </span>
+
+            <button class="page-btn"
+                    (click)="nextPage()">
+
+                Next →
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

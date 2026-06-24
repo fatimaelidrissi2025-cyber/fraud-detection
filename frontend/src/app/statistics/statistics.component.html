@@ -1,0 +1,157 @@
+<div class="statistics-container">
+    <!-- 🔥 TOP STATS -->
+    <div class="top-stats">
+
+        <div class="top-card">
+            <h3>Total Fraud Detected</h3>
+
+            <div class="big-number">
+                {{ totalFraud }}
+            </div>
+
+            <p>Total</p>
+
+            <div class="trend positive">
+                ↑ {{ fraudRate | number:'1.0-1' }}% fraud rate
+            </div>
+        </div>
+
+        <div class="top-card">
+            <h3>Amount Prevented</h3>
+
+            <div class="big-number">
+                {{ preventedAmount | number:'1.0-0' }}DH
+            </div>
+
+            <p>Potential losses avoided</p>
+
+            <div class="trend positive">
+                ↑ Protected transactions
+            </div>
+        </div>
+
+        <div class="top-card">
+            <h3>False Positive Rate</h3>
+
+            <div class="big-number">
+                {{ falsePositiveRate | number:'1.0-1' }}%
+            </div>
+
+            <p>Below industry average</p>
+
+            <div class="trend positive">
+                ↓ Improved detection
+            </div>
+        </div>
+
+    </div>
+    <!-- 🔥 KPI -->
+
+    <!-- 🔥 CHARTS GRID -->
+    <div class="charts-grid">
+
+        <!-- 🔥 FRAUD CATEGORY -->
+        <div class="modern-chart-card">
+
+            <div class="chart-header">
+
+                <h3>Fraud by Category</h3>
+
+                <p>Distribution of fraud types</p>
+
+            </div>
+
+            <div class="chart-wrapper">
+
+                <canvas baseChart
+                        [data]="fraudCategoryChartData"
+                        [type]="fraudCategoryChartType"
+                        [options]="fraudCategoryOptions">
+                </canvas>
+
+            </div>
+
+        </div>
+
+        <!-- 🔥 REVIEW STATUS -->
+        <div class="modern-chart-card">
+
+            <div class="chart-header">
+
+                <h3>Review Status</h3>
+
+                <p>Fraud review monitoring</p>
+
+            </div>
+
+            <div class="chart-wrapper">
+
+                <canvas baseChart
+                        [data]="reviewChartData"
+                        [type]="reviewChartType"
+                        [options]="reviewChartOptions">
+                </canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 🔥 LINE -->
+    <!-- 🔥 DETECTION RATE & VOLUME -->
+    <div class="chart-card full">
+
+        <div class="chart-header">
+
+            <div>
+                <h3>Detection Rate & Volume</h3>
+
+                <p class="chart-subtitle">
+                    Real-time detection performance
+                </p>
+            </div>
+
+        </div>
+
+        <canvas baseChart
+                [data]="lineChartData"
+                [type]="lineChartType"
+                [options]="chartOptions">
+        </canvas>
+
+    </div>
+
+    <!-- 🔥 TOP FRAUD ACCOUNTS -->
+    <div class="table-card">
+
+        <h3>Top Fraud Accounts</h3>
+
+        <table>
+
+            <thead>
+            <tr>
+                <th>Account</th>
+                <th>Fraud Count</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr *ngFor="let acc of topAccounts">
+
+                <td>{{ acc.account }}</td>
+
+                <td class="fraud-text">
+                    {{ acc.count }}
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

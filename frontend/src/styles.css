@@ -1,0 +1,115 @@
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+/* FraudGuard - Global Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0d1117; }
+::-webkit-scrollbar-thumb { background: #1e2d3d; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2d3d4f; }
+
+/* Input reset */
+input, select, textarea, button {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+a { text-decoration: none; }
+/* ===== LOGOUT ===== */
+
+.logout-section {
+
+  margin-top: auto;
+
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* BUTTON */
+
+.logout-btn {
+
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  background: linear-gradient(
+          145deg,
+          #132a45,
+          #0d1f2d
+  );
+
+  border: 1px solid rgba(88,166,255,0.15);
+
+  color: #dbeafe;
+
+  padding: 14px 18px;
+
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  transition: all 0.3s ease;
+
+  box-shadow:
+          0 0 12px rgba(0,0,0,0.25);
+
+}
+
+/* ICON */
+
+.logout-btn i {
+
+  color: #58a6ff;
+
+  font-size: 16px;
+}
+
+/* HOVER */
+
+.logout-btn:hover {
+
+  transform: translateY(-2px);
+
+  background: linear-gradient(
+          145deg,
+          #1d3a5c,
+          #132a45
+  );
+
+  border-color: rgba(88,166,255,0.35);
+
+  box-shadow:
+          0 0 18px rgba(88,166,255,0.25);
+}
+
+/* CLICK */
+
+.logout-btn:active {
+
+  transform: scale(0.97);
+}
